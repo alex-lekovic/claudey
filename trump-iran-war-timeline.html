@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Trump on the Iran War — A Timeline of Shifting Forecasts</title>
+<style>
+  :root {
+    --bg: #0b0d11;
+    --bg-2: #11141a;
+    --ink: #e9ecf1;
+    --ink-dim: #9aa3b2;
+    --line: #1f2630;
+    --gold: #d4a017;
+    --rose: #e3576b;
+    --teal: #36c2ad;
+    --violet: #9b6bff;
+    --sky: #5fb3ff;
+    --lime: #a3d452;
+    --shadow: 0 12px 40px rgba(0,0,0,.45);
+  }
+  * { box-sizing: border-box; }
+  html, body { background: var(--bg); color: var(--ink); margin: 0; padding: 0; }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-feature-settings: "ss01","cv11";
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+
+  /* Hero */
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 28px 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: "Iowan Old Style", "Source Serif Pro", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 60px);
+    line-height: 1.05;
+    margin: 0 0 18px;
+    letter-spacing: -0.01em;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .lede {
+    color: var(--ink-dim);
+    font-size: 17px;
+    max-width: 760px;
+    margin: 0 0 24px;
+  }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 20px;
+    color: var(--ink-dim); font-size: 13px;
+    border-top: 1px dashed var(--line);
+    padding-top: 18px;
+  }
+  .meta strong { color: var(--ink); font-weight: 600; }
+
+  /* Legend */
+  .legend {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 28px 8px;
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 999px;
+    background: var(--bg-2); border: 1px solid var(--line);
+    font-size: 12px; color: var(--ink-dim);
+    cursor: pointer; user-select: none;
+    transition: all .15s ease;
+  }
+  .pill:hover { border-color: #2c3441; color: var(--ink); }
+  .pill .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .pill[data-active="false"] { opacity: .35; }
+  .pill[data-key="victory"] .dot { background: var(--gold); }
+  .pill[data-key="weeks"] .dot { background: var(--rose); }
+  .pill[data-key="deal"] .dot { background: var(--teal); }
+  .pill[data-key="ceasefire"] .dot { background: var(--violet); }
+  .pill[data-key="threat"] .dot { background: var(--sky); }
+  .pill[data-key="ended"] .dot { background: var(--lime); }
+
+  /* Timeline */
+  .timeline-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 28px 96px;
+    position: relative;
+  }
+  .axis {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 188px;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, var(--line) 80px, var(--line) calc(100% - 80px), transparent);
+  }
+  @media (max-width: 720px) { .axis { left: 24px; } }
+
+  .month-divider {
+    position: relative;
+    margin: 32px 0 14px;
+    padding-left: 220px;
+    font-family: "Iowan Old Style", Georgia, serif;
+    font-size: 22px;
+    color: var(--ink);
+    letter-spacing: .02em;
+  }
+  .month-divider::before {
+    content: "";
+    position: absolute; left: 184px; top: 50%;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--gold); transform: translateY(-50%);
+    box-shadow: 0 0 0 4px rgba(212, 160, 23, .15);
+  }
+  @media (max-width: 720px) {
+    .month-divider { padding-left: 56px; }
+    .month-divider::before { left: 20px; }
+  }
+
+  .entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 40px;
+    padding: 14px 0 14px;
+    transition: opacity .25s ease;
+  }
+  @media (max-width: 720px) {
+    .entry { grid-template-columns: 1fr; gap: 8px; padding-left: 56px; }
+  }
+  .entry.dim { opacity: .12; }
+
+  .entry .date {
+    text-align: right;
+    color: var(--ink-dim);
+    font-size: 13px;
+    padding-top: 4px;
+  }
+  .entry .date .day {
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
+    display: block;
+  }
+  .entry .date .week {
+    color: var(--ink-dim);
+    font-size: 11px;
+    margin-top: 2px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 720px) {
+    .entry .date { text-align: left; padding-top: 0; }
+  }
+
+  .entry .node {
+    position: absolute;
+    left: 182px;
+    top: 22px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--line);
+    z-index: 1;
+  }
+  @media (max-width: 720px) { .entry .node { left: 18px; } }
+
+  .entry .card {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .entry .card:hover { transform: translateY(-2px); border-color: #2c3441; }
+
+  .entry .card::before {
+    content: "";
+    position: absolute;
+    left: -8px; top: 18px;
+    width: 0; height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 8px solid var(--bg-2);
+  }
+  @media (max-width: 720px) { .entry .card::before { display:none; } }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 4px;
+    margin-bottom: 8px;
+    color: var(--bg);
+    font-weight: 700;
+  }
+  .venue {
+    color: var(--ink-dim);
+    font-size: 12px;
+    margin-bottom: 6px;
+    font-style: italic;
+  }
+  .quote {
+    color: var(--ink);
+    font-size: 15px;
+    margin: 0 0 6px;
+  }
+  .quote q::before { content: "\201C"; color: var(--gold); font-weight: 700; }
+  .quote q::after  { content: "\201D"; color: var(--gold); font-weight: 700; }
+  .note {
+    color: var(--ink-dim);
+    font-size: 13px;
+  }
+  .src { font-size: 11px; color: var(--ink-dim); margin-top: 6px; }
+  .src a { text-decoration: none; border-bottom: 1px dotted #3b4452; }
+
+  /* Category-specific styling on the node + badge */
+  [data-cat="victory"] .node     { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,160,23,.18); }
+  [data-cat="victory"] .badge    { background: var(--gold); }
+  [data-cat="weeks"] .node       { border-color: var(--rose); box-shadow: 0 0 0 4px rgba(227,87,107,.20); }
+  [data-cat="weeks"] .badge      { background: var(--rose); color:#fff; }
+  [data-cat="deal"] .node        { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(54,194,173,.20); }
+  [data-cat="deal"] .badge       { background: var(--teal); }
+  [data-cat="ceasefire"] .node   { border-color: var(--violet); box-shadow: 0 0 0 4px rgba(155,107,255,.20); }
+  [data-cat="ceasefire"] .badge  { background: var(--violet); color: #fff; }
+  [data-cat="threat"] .node      { border-color: var(--sky); box-shadow: 0 0 0 4px rgba(95,179,255,.18); }
+  [data-cat="threat"] .badge     { background: var(--sky); }
+  [data-cat="ended"] .node       { border-color: var(--lime); box-shadow: 0 0 0 4px rgba(163,212,82,.20); }
+  [data-cat="ended"] .badge      { background: var(--lime); }
+
+  /* Stats */
+  .stats {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 28px 60px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2,1fr); } }
+  .stat {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .stat .n {
+    font-family: "Iowan Old Style", Georgia, serif;
+    font-size: 38px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat .l {
+    color: var(--ink-dim);
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 28px 80px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-dim);
+    font-size: 12px;
+  }
+  footer a { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="eyebrow">2026 Iran War — Day-by-day Forecast Tracker</div>
+  <h1>Trump's <em>shifting</em> timeline for ending the Iran war</h1>
+  <p class="lede">
+    Since strikes began on Feb 28, 2026, President Trump has repeatedly told the public the war is "very close to over,"
+    a deal is "in a day or two," and only "two to three more weeks" remain. Below: every public statement we could verify
+    where he hinted at the war's length, predicted an imminent deal, or declared victory.
+  </p>
+  <div class="meta">
+    <div><strong>War start:</strong> Feb 28, 2026 (US/Israeli strikes; Khamenei killed)</div>
+    <div><strong>Congress notified:</strong> March 2, 2026</div>
+    <div><strong>Today:</strong> May 6, 2026 — Day 68</div>
+    <div><strong>Sources:</strong> PBS, CNN, NPR, Axios, Bloomberg, CBS, Fox, PolitiFact, WaPo, Time, Newsmax, Al Jazeera, Wikipedia</div>
+  </div>
+</section>
+
+<section class="legend" id="legend">
+  <span class="pill" data-key="victory" data-active="true"><span class="dot"></span> Declared victory / "we've won"</span>
+  <span class="pill" data-key="weeks"   data-active="true"><span class="dot"></span> Specific weeks-left forecast</span>
+  <span class="pill" data-key="deal"    data-active="true"><span class="dot"></span> "Deal is close"</span>
+  <span class="pill" data-key="ceasefire" data-active="true"><span class="dot"></span> Ceasefire announcement / extension</span>
+  <span class="pill" data-key="threat"  data-active="true"><span class="dot"></span> Threat / ultimatum</span>
+  <span class="pill" data-key="ended"   data-active="true"><span class="dot"></span> Hostilities "terminated"</span>
+</section>
+
+<section class="timeline-wrap">
+  <div class="axis"></div>
+
+  <div class="month-divider">March 2026 &middot; Weeks 1&ndash;4</div>
+
+  <div class="entry" data-cat="weeks">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 1</span><span class="week">Day 2</span></div>
+    <div class="card">
+      <span class="badge">Weeks forecast</span>
+      <div class="venue">Daily Mail interview (published Sunday)</div>
+      <p class="quote"><q>It's always been about a four-week process, so &mdash; as strong as it is, it's a big country, it'll take four weeks &mdash; or less.</q></p>
+      <div class="src">Sources: <a href="https://news.antiwar.com/2026/03/01/trump-expects-his-iran-war-to-last-four-weeks-or-so/">Antiwar.com</a> &middot; <a href="https://www.pbs.org/newshour/politics/a-timeline-of-trumps-shifting-statements-about-how-long-the-iran-war-will-last">PBS</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="weeks">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 1</span><span class="week">Day 2</span></div>
+    <div class="card">
+      <span class="badge">Weeks forecast</span>
+      <div class="venue">New York Times interview</div>
+      <p class="quote"><q>Well, we intended four to five weeks.</q></p>
+      <div class="src">Source: <a href="https://www.pbs.org/newshour/politics/a-timeline-of-trumps-shifting-statements-about-how-long-the-iran-war-will-last">PBS Timeline</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="victory">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 2</span><span class="week">Day 3</span></div>
+    <div class="card">
+      <span class="badge">Ahead of schedule</span>
+      <div class="venue">White House ceremony</div>
+      <p class="quote"><q>We're already substantially ahead of our time projections.</q></p>
+      <div class="src">Sources: <a href="https://www.politifact.com/article/2026/mar/30/Trump-Hegseth-Iran-war-timeline/">PolitiFact</a> &middot; <a href="https://www.aljazeera.com/news/2026/3/2/trump-says-iran-war-projected-to-last-4-to-5-weeks-could-go-far-longer">Al Jazeera</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="victory">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 5</span><span class="week">Day 6</span></div>
+    <div class="card">
+      <span class="badge">Ahead of schedule</span>
+      <div class="venue">White House &mdash; Inter Miami CF MLS champions ceremony</div>
+      <p class="quote"><q>The United States military, together with the wonderful Israeli partners, continues to totally demolish the enemy far ahead of schedule and at levels that people have never seen before.</q></p>
+      <div class="src">Sources: <a href="https://rollcall.com/factbase/trump/transcript/donald-trump-remarks-major-league-soccer-miami-march-5-2026/">Roll Call transcript</a> &middot; <a href="https://www.politifact.com/article/2026/mar/30/Trump-Hegseth-Iran-war-timeline/">PolitiFact</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="victory">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 7</span><span class="week">Day 8</span></div>
+    <div class="card">
+      <span class="badge">Already winning</span>
+      <div class="venue">Air Force One gaggle</div>
+      <p class="quote"><q>We're winning the war by a lot. We've decimated their whole evil empire. It'll continue, I'm sure, for a little while.</q></p>
+      <div class="src">Sources: <a href="https://www.pbs.org/newshour/politics/a-timeline-of-trumps-shifting-statements-about-how-long-the-iran-war-will-last">PBS</a> &middot; <a href="https://www.politifact.com/article/2026/mar/30/Trump-Hegseth-Iran-war-timeline/">PolitiFact</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="victory">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 9</span><span class="week">Day 10</span></div>
+    <div class="card">
+      <span class="badge">Already over</span>
+      <div class="venue">Doral, Florida &mdash; Trump golf club presser</div>
+      <p class="quote"><q>I think the war is very complete, pretty much.</q></p>
+      <p class="note">Predicted lower oil prices and an end "very soon."</p>
+      <div class="src">Sources: <a href="https://www.cnbc.com/2026/03/09/trump-iran-war-end.html">CNBC</a> &middot; <a href="https://www.cbsnews.com/news/trump-iran-cbs-news-the-war-is-very-complete-strait-hormuz/">CBS News</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="victory">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 10</span><span class="week">Day 11</span></div>
+    <div class="card">
+      <span class="badge">Mixed message</span>
+      <div class="venue">Event with Republican lawmakers, Miami</div>
+      <p class="quote"><q>We've already won in many ways, but we haven't won enough.</q></p>
+      <p class="note">Said US would push on to "ultimate victory."</p>
+      <div class="src">Source: <a href="https://www.aljazeera.com/news/2026/3/11/trump-says-iran-war-to-end-soon-as-israel-claims-no-time-limit">Al Jazeera</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 11</span><span class="week">Day 12</span></div>
+    <div class="card">
+      <span class="badge">Ending soon</span>
+      <div class="venue">Axios phone interview</div>
+      <p class="quote"><q>[The war will end] soon &mdash; there's practically nothing left to target.</q></p>
+      <div class="src">Source: <a href="https://www.axios.com/2026/03/11/trump-iran-war-end-withdrawal">Axios</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="victory">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 11</span><span class="week">Day 12</span></div>
+    <div class="card">
+      <span class="badge">Already won</span>
+      <div class="venue">Rally at packaging plant, Hebron, Kentucky</div>
+      <p class="quote"><q>We won. The first hour, it was over.</q></p>
+      <p class="note">Moments later added: "We've got to finish the job."</p>
+      <div class="src">Sources: <a href="https://www.cnn.com/2026/03/11/politics/video/trump-we-won-iran-vrtc-digvid">CNN</a> &middot; <a href="https://www.usnews.com/news/world/articles/2026-03-11/trump-on-iran-we-won-but-dont-want-to-leave-early">US News</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="weeks">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 11</span><span class="week">Day 12</span></div>
+    <div class="card">
+      <span class="badge">Frame shift</span>
+      <div class="venue">Ohio remarks</div>
+      <p class="quote"><q>It's an excursion that will keep us out of a war.</q></p>
+      <p class="note">Characterized the conflict as both "a little excursion" and "a war."</p>
+      <div class="src">Source: <a href="https://www.pbs.org/newshour/politics/a-timeline-of-trumps-shifting-statements-about-how-long-the-iran-war-will-last">PBS Timeline</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="victory">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 15</span><span class="week">Day 16</span></div>
+    <div class="card">
+      <span class="badge">Defeated already</span>
+      <div class="venue">Air Force One gaggle, returning to Washington</div>
+      <p class="quote"><q>As far as I'm concerned, we have essentially defeated Iran. I guess they can have a little bit of fight back, but not much. Not much.</q></p>
+      <div class="src">Sources: <a href="https://www.politifact.com/article/2026/mar/30/Trump-Hegseth-Iran-war-timeline/">PolitiFact</a> &middot; <a href="https://www.pbs.org/newshour/politics/a-timeline-of-trumps-shifting-statements-about-how-long-the-iran-war-will-last">PBS</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="victory">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 17</span><span class="week">Day 18</span></div>
+    <div class="card">
+      <span class="badge">Largely over</span>
+      <div class="venue">Oval Office &mdash; St. Patrick's Day meeting w/ Taoiseach Miche&aacute;l Martin</div>
+      <p class="quote"><q>Iran is just a military operation to me. Iran is something that was essentially largely over in two or three days, because the Navy was wiped out almost immediately. The Air Force came next; the anti-aircraft came next.</q></p>
+      <div class="src">Sources: <a href="https://www.pbs.org/newshour/politics/a-timeline-of-trumps-shifting-statements-about-how-long-the-iran-war-will-last">PBS Timeline</a> &middot; PBS recap</div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="victory">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 19</span><span class="week">Day 20</span></div>
+    <div class="card">
+      <span class="badge">Almost done</span>
+      <div class="venue">Bilateral meeting with Japan's PM</div>
+      <p class="quote"><q>Iran is close to demolished. The only thing is the strait.</q></p>
+      <div class="src">Source: <a href="https://www.pbs.org/newshour/politics/a-timeline-of-trumps-shifting-statements-about-how-long-the-iran-war-will-last">PBS Timeline</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 19</span><span class="week">Day 20</span></div>
+    <div class="card">
+      <span class="badge">Ending soon</span>
+      <div class="venue">Same-day press conference (with Hegseth)</div>
+      <p class="quote">Said war was just the <q>beginning of building a new country</q> and would end <q>soon.</q></p>
+      <div class="src">Source: <a href="https://www.aljazeera.com/news/2026/3/22/trumps-changing-messages-on-iran-war-what-does-it-say-about-us-strategy">Al Jazeera</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="threat">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 21</span><span class="week">Day 22</span></div>
+    <div class="card">
+      <span class="badge">48-hour ultimatum</span>
+      <div class="venue">Truth Social (7:44 PM ET, from Mar-a-Lago)</div>
+      <p class="quote"><q>If Iran doesn't FULLY OPEN, WITHOUT THREAT, the Strait of Hormuz, within 48 HOURS from this exact point in time, the United States of America will hit and obliterate their various POWER PLANTS, STARTING WITH THE BIGGEST ONE FIRST!</q></p>
+      <div class="src">Source: <a href="https://www.aljazeera.com/news/2026/3/22/trump-issues-48-hour-hormuz-strait-ultimatum-threatens-iran-power-plants">Al Jazeera</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 23</span><span class="week">Day 24</span></div>
+    <div class="card">
+      <span class="badge">Deal coming</span>
+      <div class="venue">Truth Social (7:05 AM ET) &mdash; postponing strikes 5 days</div>
+      <p class="quote"><q>VERY GOOD AND PRODUCTIVE CONVERSATIONS REGARDING A COMPLETE AND TOTAL RESOLUTION OF OUR HOSTILITIES IN THE MIDDLE EAST.</q></p>
+      <p class="note">Same day told reporters: "There's automatically a regime change" &mdash; called new interlocutors "very reasonable, very solid."</p>
+      <div class="src">Source: <a href="https://www.cnbc.com/2026/03/23/trump-iran-war-power-plants-energy-infrastructure-middle-east.html">CNBC</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 24</span><span class="week">Day 25</span></div>
+    <div class="card">
+      <span class="badge">Iran agreed</span>
+      <div class="venue">Remarks to reporters</div>
+      <p class="quote">Iran wants <q>to make a deal so badly</q>; said Iran agreed to <q>never have a nuclear weapon. It starts with no nuclear weapons, and they've agreed to that.</q></p>
+      <div class="src">Source: <a href="https://www.npr.org/2026/03/25/nx-s1-5759721/how-trumps-iran-war-objectives-have-shifted-over-time">NPR</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 25</span><span class="week">Day 26</span></div>
+    <div class="card">
+      <span class="badge">Could be soon</span>
+      <div class="venue">Public remarks (re leadership strikes)</div>
+      <p class="quote">Said the strikes against Iran's leadership <q>truly is regime change</q>, talks were progressing well, and a deal <q>could be soon.</q></p>
+      <div class="src">Source: Times of Israel via PBS Timeline</div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="victory">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 26</span><span class="week">Day 27</span></div>
+    <div class="card">
+      <span class="badge">Ahead of schedule</span>
+      <div class="venue">Public remarks, White House</div>
+      <p class="quote">U.S. operations are <q>extremely</q> ahead of schedule, citing original 4&ndash;6 week timeframe.</p>
+      <div class="src">Source: <a href="https://www.euronews.com/2026/03/26/trump-says-us-iran-war-operations-extremely-ahead-of-schedule">Euronews</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="threat">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 30</span><span class="week">Day 31</span></div>
+    <div class="card">
+      <span class="badge">Ultimatum</span>
+      <div class="venue">Truth Social</div>
+      <p class="quote">If no deal soon, US will "conclude the war" by destroying all Iran's power plants, oil wells, Kharg Island, and possibly all desalinization plants.</p>
+      <div class="src">Source: <a href="https://en.wikipedia.org/wiki/2026_Iran_war">Wikipedia</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="weeks">
+    <div class="node"></div>
+    <div class="date"><span class="day">Mar 31</span><span class="week">Day 32</span></div>
+    <div class="card">
+      <span class="badge">2&ndash;3 weeks left</span>
+      <div class="venue">Public remarks</div>
+      <p class="quote">Said his "only goal" had already been achieved &mdash; the war could end in <q>two to three more weeks.</q></p>
+      <div class="src">Source: <a href="https://www.military.com/feature/2026/04/01/trumps-two-three-more-weeks-comment-and-what-it-signals-legally.html">Military.com</a></div>
+    </div>
+  </div>
+
+  <div class="month-divider">April 2026 &middot; Weeks 5&ndash;9</div>
+
+  <div class="entry" data-cat="weeks">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 1</span><span class="week">Day 33</span></div>
+    <div class="card">
+      <span class="badge">2&ndash;3 weeks left</span>
+      <div class="venue">First Address to the Nation (~20 min, primetime)</div>
+      <p class="quote">War is <q>nearing completion.</q></p>
+      <p class="quote"><q>We are going to hit them extremely hard over the next two to three weeks. We're going to bring them back to the stone ages.</q></p>
+      <div class="src">Sources: <a href="https://millercenter.org/the-presidency/presidential-speeches/april-1-2026-address-nation-iran">Miller Center transcript</a> &middot; <a href="https://www.cnbc.com/2026/04/01/trump-address-nation-iran-live-updates.html">CNBC</a> &middot; <a href="https://www.npr.org/2026/04/01/nx-s1-5770093/trump-address-iran-war">NPR</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="threat">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 4</span><span class="week">Day 36</span></div>
+    <div class="card">
+      <span class="badge">48-hour ultimatum</span>
+      <div class="venue">Truth Social</div>
+      <p class="quote"><q>Remember when I gave Iran ten days to MAKE A DEAL or OPEN UP THE HORMUZ STRAIT. Time is running out &mdash; 48 hours before all Hell will reign down on them.</q></p>
+      <div class="src">Source: <a href="https://www.aljazeera.com/news/2026/4/4/trump-says-iran-has-48-hours-to-make-deal-as-search-for-us-pilot-continues">Al Jazeera</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="threat">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 5</span><span class="week">Day 37</span></div>
+    <div class="card">
+      <span class="badge">"Power Plant Day"</span>
+      <div class="venue">Truth Social (Easter Sunday, 8:03 AM ET)</div>
+      <p class="quote"><q>Tuesday will be Power Plant Day, and Bridge Day, all wrapped up in one, in Iran. There will be nothing like it!!! Open the F-----' Strait, you crazy bastards, or you'll be living in Hell &mdash; JUST WATCH!</q></p>
+      <div class="src">Source: <a href="https://www.snopes.com/fact-check/trump-easter-message-iran/">Snopes</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="ceasefire">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 7</span><span class="week">Day 39</span></div>
+    <div class="card">
+      <span class="badge">Two-week ceasefire</span>
+      <div class="venue">Truth Social (Pakistan-mediated)</div>
+      <p class="quote">Announced a two-week ceasefire conditioned on Iran reopening Hormuz, while parties "work on finalizing a peace agreement."</p>
+      <div class="src">Sources: <a href="https://www.aljazeera.com/news/2026/4/7/trump-suspends-iran-bombing-for-two-weeks-following-dire-threats">Al Jazeera</a> &middot; <a href="https://www.npr.org/2026/04/07/nx-s1-5776377/iran-war-updates">NPR</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="threat">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 8</span><span class="week">Day 40</span></div>
+    <div class="card">
+      <span class="badge">Deadline pressure</span>
+      <div class="venue">Press conference</div>
+      <p class="quote">If no deal by Wednesday when ceasefire expires, fighting may resume; said US will work closely with Iran on tariffs, sanctions, relief.</p>
+      <div class="src">Source: <a href="https://www.cnn.com/2026/04/08/middleeast/us-iran-ceasefire-explainer-war-intl-hnk">CNN explainer</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 11</span><span class="week">Day 43</span></div>
+    <div class="card">
+      <span class="badge">Dismissive</span>
+      <div class="venue">Remarks before departing for Miami (Pakistan talks ended w/o deal)</div>
+      <p class="quote">Whether a deal is reached <q>makes no difference to me.</q></p>
+      <div class="src">Source: PBS Timeline</div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 14</span><span class="week">Day 46</span></div>
+    <div class="card">
+      <span class="badge">Talks in 2 days</span>
+      <div class="venue">New York Post interview</div>
+      <p class="quote">Iran talks could resume in Pakistan <q>over the next two days.</q></p>
+      <p class="quote"><q>You should stay there, really, because something could be happening over the next two days, and we're more inclined to go there.</q></p>
+      <div class="src">Source: <a href="https://www.usnews.com/news/world/articles/2026-04-14/trump-says-iran-talks-could-resume-over-next-two-days-ny-post-reports">US News (NYP report)</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 15</span><span class="week">Day 47</span></div>
+    <div class="card">
+      <span class="badge">Very close to over</span>
+      <div class="venue">Fox Business interview (Maria Bartiromo)</div>
+      <p class="quote"><q>Iran wants to make a deal very badly.</q></p>
+      <p class="quote">Said war is <q>very close to over</q>; predicted stock market <q>is going to boom.</q></p>
+      <div class="src">Sources: <a href="https://www.foxbusiness.com/media/trump-says-iran-war-very-close-being-over-peace-talks-expect-resume">Fox Business</a> &middot; <a href="https://www.cnbc.com/2026/04/15/iran-war-trump-peace-deal-us-talks-stock-market-oil-prices-.html">CNBC</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 15</span><span class="week">Day 47</span></div>
+    <div class="card">
+      <span class="badge">Deal by Apr 27?</span>
+      <div class="venue">Separate Fox interview &mdash; re King Charles III's White House visit</div>
+      <p class="quote"><q>They're [Iran] beaten up pretty bad. It's very possible.</q></p>
+      <div class="src">Source: <a href="https://time.com/article/2026/04/15/trump-iran-war-ending-fox-news/">Time</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 16</span><span class="week">Day 48</span></div>
+    <div class="card">
+      <span class="badge">Ending pretty soon</span>
+      <div class="venue">Public remarks</div>
+      <p class="quote"><q>The war in Iran is going along swimmingly. We can do whatever we want&hellip;it should be ending pretty soon.</q></p>
+      <p class="quote">Second round of talks <q>probably, maybe, next weekend.</q></p>
+      <div class="src">Source: <a href="https://www.cnbc.com/2026/04/16/trump-iran-war-predicts-end-soon.html">CNBC</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 17</span><span class="week">Day 49</span></div>
+    <div class="card">
+      <span class="badge">Deal in 1&ndash;2 days</span>
+      <div class="venue">Axios phone interview</div>
+      <p class="quote">Meeting will <q>probably take place over the weekend.</q></p>
+      <p class="quote"><q>I think we will get a deal in the next day or two.</q></p>
+      <div class="src">Source: <a href="https://www.axios.com/2026/04/17/trump-iran-deal-interview-pakistan-talks">Axios</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 17</span><span class="week">Day 49</span></div>
+    <div class="card">
+      <span class="badge">Iran agreed</span>
+      <div class="venue">Bloomberg interview</div>
+      <p class="quote">Iran agreed to an <q>unlimited</q> suspension of its nuclear program; said ceasefire would end <q>Wednesday evening Washington time</q> for an extra 24 hours of talks.</p>
+      <div class="src">Source: <a href="https://www.cnn.com/2026/04/20/politics/social-media-posts-trump-iran-deal">CNN Politics (recap)</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 17</span><span class="week">Day 49</span></div>
+    <div class="card">
+      <span class="badge">"Agreed to everything"</span>
+      <div class="venue">CBS News phone interview (Weijia Jiang)</div>
+      <p class="quote">Tehran <q>agreed to everything</q> &mdash; will help remove enriched uranium, stop backing Hezbollah and Hamas.</p>
+      <p class="note">Within ~2 hours, Iran's foreign ministry rejected the uranium claim outright.</p>
+      <div class="src">Sources: <a href="https://www.cbsnews.com/news/trump-says-iranians-have-agreed-to-everything-including-removal-of-enriched-uranium/">CBS News</a> &middot; <a href="https://www.newsmax.com/us/iran-trump-nuclear/2026/04/17/id/1253324/">Newsmax</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 20</span><span class="week">Day 52</span></div>
+    <div class="card">
+      <span class="badge">Relatively quickly</span>
+      <div class="venue">Truth Social (multi-post barrage, &gt;900 words)</div>
+      <p class="quote"><q>I am under no pressure whatsoever, although, it will all happen, relatively quickly!</q></p>
+      <p class="quote">Democrats <q>like to say that I promised 6 weeks to defeat Iran, and actually, from the Military standpoint, it was far faster than that, but I'm not going to let them rush the United States into making a Deal that is not as good as it could have been.</q></p>
+      <div class="src">Sources: <a href="https://news.antiwar.com/2026/04/20/trump-defends-iran-war-in-series-of-posts-on-truth-social/">Antiwar.com</a> &middot; <a href="https://www.axios.com/2026/04/20/iran-war-trump-posts-israel-nuclear-deal-peace-talks">Axios</a> &middot; <a href="https://fortune.com/2026/04/20/trump-says-no-pressure-but-will-end-war-quickly/">Fortune</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="threat">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 20</span><span class="week">Day 52</span></div>
+    <div class="card">
+      <span class="badge">Ultimatum</span>
+      <div class="venue">PBS reporter Q&amp;A</div>
+      <p class="quote">Asked what happens if ceasefire expires April 21: <q>Then lots of bombs start going off.</q></p>
+      <div class="src">Source: <a href="https://www.pbs.org/newshour/politics/a-timeline-of-trumps-shifting-statements-about-how-long-the-iran-war-will-last">PBS Timeline</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 21</span><span class="week">Day 53</span></div>
+    <div class="card">
+      <span class="badge">"Great deal"</span>
+      <div class="venue">CNBC "Squawk Box" morning interview</div>
+      <p class="quote"><q>We're going to end up with a great deal. I think they have no choice. We've taken out their navy, we've taken out their air force, we've taken out their leaders.</q></p>
+      <p class="note">Asked if he'd extend the ceasefire: "Well, I don't want to do that." (He did, hours later.)</p>
+      <div class="src">Source: <a href="https://www.cnbc.com/2026/04/21/trump-iran-war-ceasefire-peace-talks.html">CNBC</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="ceasefire">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 21</span><span class="week">Day 53</span></div>
+    <div class="card">
+      <span class="badge">Ceasefire extended</span>
+      <div class="venue">Truth Social</div>
+      <p class="quote">Will extend ceasefire <q>until such time as their proposal is submitted, and discussions are concluded, one way or the other.</q></p>
+      <p class="note">Cited "seriously fractured" Iran leadership.</p>
+      <div class="src">Sources: <a href="https://time.com/article/2026/04/21/iran-us-trump-war-ceasefire-talks-stalemate/">Time</a> &middot; <a href="https://www.cnbc.com/2026/04/21/trump-iran-war-ceasefire.html">CNBC</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="threat">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 22</span><span class="week">Day 54</span></div>
+    <div class="card">
+      <span class="badge">3&ndash;5 day window</span>
+      <div class="venue">Reported via U.S. officials</div>
+      <p class="quote">Gave Iran <q>three to five days</q> to engage before resuming attacks.</p>
+      <div class="src">Source: <a href="https://www.aljazeera.com/news/2026/4/24/iran-war-whats-happening-on-day-56-after-trump-extended-ceasefire">Al Jazeera</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 25</span><span class="week">Day 57</span></div>
+    <div class="card">
+      <span class="badge">"All the cards"</span>
+      <div class="venue">Remarks canceling Witkoff/Kushner Pakistan trip</div>
+      <p class="quote"><q>We have all the cards. We're not going to spend 15 hours in airplanes all the time, going back and forth, to be given a document that was not good enough.</q></p>
+      <p class="note">Cited "tremendous infighting and confusion" within Iran's leadership.</p>
+      <div class="src">Source: <a href="https://time.com/article/2026/04/25/trump-iran-peace-talks-canceled/">Time</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="victory">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 28</span><span class="week">Day 60</span></div>
+    <div class="card">
+      <span class="badge">"State of collapse"</span>
+      <div class="venue">Public remarks</div>
+      <p class="quote">Said Iran told him it was in a <q>state of collapse</q>; wanted US to open the Strait of Hormuz <q>as soon as possible</q> while it figures out its leadership.</p>
+      <div class="src">Source: <a href="https://time.com/article/2026/04/28/trump-iran-war-update-peace-proposal-strait-of-hormuz-conflict/">Time</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="victory">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 29</span><span class="week">Day 61</span></div>
+    <div class="card">
+      <span class="badge">"Stuffed pig"</span>
+      <div class="venue">Axios interview + Truth Social (~4 AM ET)</div>
+      <p class="quote">Truth Social: <q>NO MORE MR. NICE GUY!</q> Iran <q>can't get their act together. They don't know how to sign a nonnuclear deal. They better get smart soon!</q></p>
+      <p class="quote">To Axios: <q>The blockade is somewhat more effective than the bombing. They are choking like a stuffed pig.</q></p>
+      <div class="src">Sources: <a href="https://www.axios.com/2026/04/29/trump-iran-nuclear-deal-blockade">Axios</a> &middot; <a href="https://www.cnbc.com/2026/04/29/trump-iran-threat-ai-picture-gun-war-strait-of-hormuz.html">CNBC</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Apr 30</span><span class="week">Day 62</span></div>
+    <div class="card">
+      <span class="badge">Getting very close</span>
+      <div class="venue">PBS News interview</div>
+      <p class="quote"><q>It's getting very close. If they agree, it's over, and if they don't agree, we bomb.</q></p>
+      <div class="src">Source: <a href="https://www.pbs.org/newshour/nation/trump-tells-pbs-news-that-iran-war-has-a-very-good-chance-of-ending">PBS News</a></div>
+    </div>
+  </div>
+
+  <div class="month-divider">May 2026 &middot; Week 10+</div>
+
+  <div class="entry" data-cat="ended">
+    <div class="node"></div>
+    <div class="date"><span class="day">May 1</span><span class="week">Day 63</span></div>
+    <div class="card">
+      <span class="badge">"Terminated"</span>
+      <div class="venue">Letter to Congress (60-day War Powers deadline)</div>
+      <p class="quote"><q>The hostilities that began on February 28, 2026, have terminated.</q></p>
+      <p class="note">Cited the April 7 ceasefire to argue 60-day clock had stopped.</p>
+      <div class="src">Sources: <a href="https://www.axios.com/2026/05/01/trump-declares-hostilities-with-iran-terminated">Axios</a> &middot; <a href="https://www.cnbc.com/2026/05/01/trump-rejects-iran-peace-deal.html">CNBC</a> &middot; <a href="https://www.foxnews.com/live-news/iran-war-trump-blockade-strait-hormuz-oil-prices-may-1">Fox News</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="threat">
+    <div class="node"></div>
+    <div class="date"><span class="day">May 2</span><span class="week">Day 64</span></div>
+    <div class="card">
+      <span class="badge">Doubt-cast</span>
+      <div class="venue">Truth Social</div>
+      <p class="quote">Reviewing Iran's plan but <q>can't imagine that it would be acceptable in that they have not yet paid a big enough price for what they have done to Humanity, and the World, over the last 47 years.</q></p>
+      <div class="src">Sources: <a href="https://www.cnbc.com/2026/05/02/trump-iran-strait-of-hormuz.html">CNBC</a> &middot; <a href="https://www.euronews.com/2026/05/03/trump-says-iran-has-not-yet-paid-a-big-enough-price-as-he-reviews-new-peace-proposal">Euronews</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">May 3</span><span class="week">Day 65</span></div>
+    <div class="card">
+      <span class="badge">"Very positive"</span>
+      <div class="venue">Reporter remarks</div>
+      <p class="quote">U.S. having <q>very positive discussions</q> with Iran; expressed doubt Iran's 30-day plan is "acceptable."</p>
+      <div class="src">Sources: <a href="https://www.cnn.com/2026/05/03/world/live-news/iran-war-news">CNN Day 65</a> &middot; <a href="https://www.aljazeera.com/news/2026/5/3/trump-reviews-iranian-peace-proposal-warns-strikes-could-resume">Al Jazeera</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="ceasefire">
+    <div class="node"></div>
+    <div class="date"><span class="day">May 4</span><span class="week">Day 66</span></div>
+    <div class="card">
+      <span class="badge">Ceasefire holding?</span>
+      <div class="venue">Phone interview, ABC News (re Iran fire on UAE / Korean ship)</div>
+      <p class="quote">On the violation: <q>[It was] not heavy firing&hellip;We'll let you know. Ships are moving.</q></p>
+      <p class="quote"><q>Iran better hope [the ceasefire] remains in effect. The best thing that can happen to them is that we keep it in effect.</q></p>
+      <div class="src">Source: <a href="https://abcnews.com/Politics/trump-stops-short-iran-violated-ceasefire-heavy-firing/story?id=132646036">ABC News</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="weeks">
+    <div class="node"></div>
+    <div class="date"><span class="day">May 5</span><span class="week">Day 67</span></div>
+    <div class="card">
+      <span class="badge">2&ndash;3 weeks left (again)</span>
+      <div class="venue">The Hugh Hewitt Show, phone interview</div>
+      <p class="quote">War could continue for <q>two weeks or maybe three weeks.</q></p>
+      <p class="quote"><q>We either make the right deal or we win very easily.</q> Said he was <q>in no rush; time is on the US's side.</q></p>
+      <p class="note">Pressed on whether the ceasefire was over: <q>Well, I can't tell you that.</q></p>
+      <div class="src">Sources: <a href="https://www.newsmax.com/politics/trump-iran-war/2026/05/05/id/1255224/">Newsmax</a> &middot; <a href="https://www.washingtonpost.com/world/2026/05/05/trump-changing-strategy-iran-war/">WaPo</a> &middot; <a href="https://hughhewitt.com/president-trump-returns-to-talk-china-iran-aoc-and-the-nfl">The Hugh Hewitt Show</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">May 6</span><span class="week">Day 68</span></div>
+    <div class="card">
+      <span class="badge">"Great Progress"</span>
+      <div class="venue">Truth Social</div>
+      <p class="quote"><q>Great Progress has been made toward a Complete and Final Agreement with Representatives of Iran.</q></p>
+      <p class="quote">"Project Freedom" will be <q>paused for a short period of time to see whether or not the Agreement can be finalized and signed.</q></p>
+      <div class="src">Sources: <a href="https://www.aljazeera.com/news/liveblog/2026/5/6/iran-war-live-trump-says-hormuz-operation-paused-amid-us-tehran-talks">Al Jazeera</a> &middot; <a href="https://www.cnn.com/2026/05/06/world/live-news/iran-war-trump-strait-of-hormuz">CNN</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="threat">
+    <div class="node"></div>
+    <div class="date"><span class="day">May 6</span><span class="week">Day 68</span></div>
+    <div class="card">
+      <span class="badge">Bomb threat</span>
+      <div class="venue">Truth Social (same post)</div>
+      <p class="quote">Without a deal, <q>the bombing starts, and it will be, sadly, at a much higher level and intensity than it was before.</q></p>
+      <div class="src">Source: <a href="https://www.cnbc.com/2026/05/06/us-iran-peace-deal-nuclear-moratorium.html">CNBC</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">May 6</span><span class="week">Day 68</span></div>
+    <div class="card">
+      <span class="badge">Before China trip</span>
+      <div class="venue">Reporter remarks</div>
+      <p class="quote">Suggested a deal could possibly be struck before his trip to China <q>next week.</q></p>
+      <div class="src">Source: <a href="https://www.cnn.com/2026/05/06/world/live-news/iran-war-trump-strait-of-hormuz">CNN May 6 live updates</a></div>
+    </div>
+  </div>
+
+</section>
+
+<section class="stats">
+  <div class="stat"><div class="n">51</div><div class="l">Verified statements</div></div>
+  <div class="stat"><div class="n">12+</div><div class="l">Different "weeks left" goalposts</div></div>
+  <div class="stat"><div class="n">68</div><div class="l">Days since war began</div></div>
+  <div class="stat"><div class="n">0</div><div class="l">Final deals signed</div></div>
+</section>
+
+<footer>
+  Compiled May 6, 2026. Direct quotes are taken from the cited outlets; some Truth Social posts are paraphrased through news coverage because the platform was not directly accessible during compilation.
+  Cross-referenced across <a href="https://www.pbs.org/newshour/politics/a-timeline-of-trumps-shifting-statements-about-how-long-the-iran-war-will-last">PBS</a>,
+  <a href="https://www.politifact.com/article/2026/mar/30/Trump-Hegseth-Iran-war-timeline/">PolitiFact</a>, and
+  <a href="https://www.washingtonpost.com/world/2026/05/05/trump-changing-strategy-iran-war/">Washington Post</a> timelines, then expanded with primary outlet coverage from CNN, NPR, Axios, Bloomberg, CBS, Fox, Time, Newsmax, Al Jazeera, CNBC and Wikipedia.
+</footer>
+
+<script>
+  // Legend toggles category visibility.
+  const legend = document.getElementById('legend');
+  legend.addEventListener('click', e => {
+    const pill = e.target.closest('.pill');
+    if (!pill) return;
+    const k = pill.dataset.key;
+    const active = pill.dataset.active === "true";
+    pill.dataset.active = active ? "false" : "true";
+    document.querySelectorAll(`.entry[data-cat="${k}"]`).forEach(el => {
+      el.classList.toggle('dim', active);
+    });
+  });
+</script>
+
+</body>
+</html>
