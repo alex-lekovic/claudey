@@ -90,6 +90,41 @@
   .pill[data-key="threat"] .dot { background: var(--sky); }
   .pill[data-key="ended"] .dot { background: var(--lime); }
 
+  /* Sticky month navigation */
+  .month-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    padding: 10px 16px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .month-nav a {
+    text-decoration: none;
+    color: var(--ink-dim);
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+    transition: all .15s ease;
+  }
+  .month-nav a:hover { color: var(--gold); background: var(--bg-2); }
+  .month-nav a.top { margin-left: auto; }
+  .month-divider { scroll-margin-top: 64px; }
+
+  /* Scroll reveal */
+  @media (prefers-reduced-motion: no-preference) {
+    .entry { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+    .entry.seen { opacity: 1; transform: none; }
+    .entry.dim.seen { opacity: .12; }
+  }
+
   /* Timeline */
   .timeline-wrap {
     max-width: 1100px;
@@ -283,18 +318,20 @@
 </head>
 <body>
 
-<section class="hero">
+<section class="hero" id="top">
   <div class="eyebrow">2026 Iran War — Day-by-day Forecast Tracker</div>
   <h1>Trump's <em>shifting</em> timeline for ending the Iran war</h1>
   <p class="lede">
     Since strikes began on Feb 28, 2026, President Trump has repeatedly told the public the war is "very close to over,"
-    a deal is "in a day or two," and only "two to three more weeks" remain. Below: every public statement we could verify
-    where he hinted at the war's length, predicted an imminent deal, or declared victory.
+    a deal is "in a day or two," and only "two to three more weeks" remain. A preliminary memorandum was finally signed
+    June 17 at Versailles — but the final deal is still being negotiated, and by CNBC's count Trump signaled a deal was
+    at hand more than 30 times before one materialized. Below: every public statement we could verify.
   </p>
   <div class="meta">
     <div><strong>War start:</strong> Feb 28, 2026 (US/Israeli strikes; Khamenei killed)</div>
     <div><strong>Congress notified:</strong> March 2, 2026</div>
-    <div><strong>Today:</strong> May 21, 2026 — Day 83</div>
+    <div><strong>MOU signed:</strong> June 17, 2026 (Islamabad Memorandum)</div>
+    <div><strong>Today:</strong> July 4, 2026 — Day 127</div>
     <div><strong>Sources:</strong> PBS, CNN, NPR, Axios, Bloomberg, CBS, Fox, PolitiFact, WaPo, Time, Newsmax, Al Jazeera, Wikipedia</div>
   </div>
 </section>
@@ -305,13 +342,22 @@
   <span class="pill" data-key="deal"    data-active="true"><span class="dot"></span> "Deal is close"</span>
   <span class="pill" data-key="ceasefire" data-active="true"><span class="dot"></span> Ceasefire announcement / extension</span>
   <span class="pill" data-key="threat"  data-active="true"><span class="dot"></span> Threat / ultimatum</span>
-  <span class="pill" data-key="ended"   data-active="true"><span class="dot"></span> Hostilities "terminated"</span>
+  <span class="pill" data-key="ended"   data-active="true"><span class="dot"></span> "It's over" milestones</span>
 </section>
+
+<nav class="month-nav" aria-label="Jump to month">
+  <a href="#m-march">Mar</a>
+  <a href="#m-april">Apr</a>
+  <a href="#m-may">May</a>
+  <a href="#m-june">Jun</a>
+  <a href="#m-july">Jul</a>
+  <a href="#top" class="top">&uarr; Top</a>
+</nav>
 
 <section class="timeline-wrap">
   <div class="axis"></div>
 
-  <div class="month-divider">March 2026 &middot; Weeks 1&ndash;4</div>
+  <div class="month-divider" id="m-march">March 2026 &middot; Weeks 1&ndash;4</div>
 
   <div class="entry" data-cat="weeks">
     <div class="node"></div>
@@ -549,7 +595,7 @@
     </div>
   </div>
 
-  <div class="month-divider">April 2026 &middot; Weeks 5&ndash;9</div>
+  <div class="month-divider" id="m-april">April 2026 &middot; Weeks 5&ndash;9</div>
 
   <div class="entry" data-cat="weeks">
     <div class="node"></div>
@@ -804,7 +850,7 @@
     </div>
   </div>
 
-  <div class="month-divider">May 2026 &middot; Weeks 10&ndash;12</div>
+  <div class="month-divider" id="m-may">May 2026 &middot; Weeks 10&ndash;13</div>
 
   <div class="entry" data-cat="ended">
     <div class="node"></div>
@@ -1030,17 +1076,224 @@
     </div>
   </div>
 
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">May 23</span><span class="week">Day 85</span></div>
+    <div class="card">
+      <span class="badge">"Largely negotiated"</span>
+      <div class="venue">Truth Social &mdash; after call with 8 regional leaders</div>
+      <p class="quote"><q>An Agreement has been largely negotiated, subject to finalization between the United States of America, the Islamic Republic of Iran, and the various other Countries, as listed.</q></p>
+      <p class="note">Followed a "very good call" with leaders of Saudi Arabia, UAE, Qatar, Pakistan, T&uuml;rkiye, Egypt, Jordan and Bahrain.</p>
+      <div class="src">Sources: <a href="https://www.foxnews.com/politics/trump-says-iran-deal-largely-negotiated-84-day-war-nears-possible-end">Fox News</a> &middot; <a href="https://www.cnn.com/2026/05/23/middleeast/iran-us-progress-framework-diplomacy-intl">CNN</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">May 24</span><span class="week">Day 86</span></div>
+    <div class="card">
+      <span class="badge">MOU close</span>
+      <div class="venue">Public remarks</div>
+      <p class="quote">Said a memorandum of understanding was close to finalization and the Strait of Hormuz could soon reopen under a ceasefire framework.</p>
+      <p class="note">The next day, CENTCOM conducted "defensive strikes" on missile sites and boats in southern Iran &mdash; during the ceasefire.</p>
+      <div class="src">Source: <a href="https://en.wikipedia.org/wiki/2025%E2%80%932026_Iran%E2%80%93United_States_negotiations">Wikipedia — US–Iran negotiations</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">May 29</span><span class="week">Day 91</span></div>
+    <div class="card">
+      <span class="badge">"Final determination"</span>
+      <div class="venue">Situation Room meeting with national security team (~2 hrs)</div>
+      <p class="quote">Announced he would make a <q>final determination</q> on the Iran deal and listed conditions Iran must accept. The meeting ended with no announcement and no stated decision.</p>
+      <div class="src">Sources: <a href="https://www.cnbc.com/2026/05/29/trump-iran-deal-hormuz-nuclear-war.html">CNBC</a> &middot; <a href="https://www.aljazeera.com/news/2026/5/29/trump-says-final-determination-to-be-made-on-possible-iran-deal">Al Jazeera</a> &middot; <a href="https://www.pbs.org/newshour/world/trump-meeting-with-aides-to-make-final-determination-on-moving-forward-with-iran-deal">PBS</a></div>
+    </div>
+  </div>
+
+  <div class="month-divider" id="m-june">June 2026 &middot; Weeks 14&ndash;17</div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Jun 1</span><span class="week">Day 94</span></div>
+    <div class="card">
+      <span class="badge">"I don't care"</span>
+      <div class="venue">CNBC interview</div>
+      <p class="quote">Said <q>I don't care</q> if negotiations with Iran are over &mdash; days after the Situation Room meeting produced no decision.</p>
+      <p class="note">The next day (Jun 2), he and Secretary Rubio insisted talks were ongoing despite Iranian state-media claims they had collapsed.</p>
+      <div class="src">Sources: <a href="https://www.cnbc.com/2026/06/01/trump-iran-war-negotiations-oil-israel-interview.html">CNBC</a> &middot; <a href="https://www.cnbc.com/2026/06/02/rubio-iran-nuclear-talks-trump-war-strategy-hormuz.html">CNBC (Jun 2)</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Jun 3</span><span class="week">Day 96</span></div>
+    <div class="card">
+      <span class="badge">Iran agreed (again)</span>
+      <div class="venue">Public remarks</div>
+      <p class="quote">Said Iran agreed to not have nuclear weapons &mdash; but <q>they can change their mind.</q></p>
+      <div class="src">Source: <a href="https://www.cnbc.com/2026/06/03/trump-iran-war-nuclear-weapon.html">CNBC</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="ceasefire">
+    <div class="node"></div>
+    <div class="date"><span class="day">Jun 7&ndash;8</span><span class="week">Day 100&ndash;101</span></div>
+    <div class="card">
+      <span class="badge">"Immediate ceasefire"</span>
+      <div class="venue">Truth Social &mdash; amid Iran&ndash;Israel missile exchanges</div>
+      <p class="quote">Said the two countries were <q>looking to do an immediate CEASEFIRE.</q></p>
+      <p class="quote"><q>Final negotiations on 'Peace' are proceeding, subject to ignorance or stupidity getting in its way.</q></p>
+      <p class="note">On day 101 told Iran and Israel to stop "shooting" and said the US would soon declare "total victory."</p>
+      <div class="src">Sources: <a href="https://www.cnbc.com/2026/06/07/iran-fires-missiles-israel-ceasefire-strains.html">CNBC</a> &middot; <a href="https://www.arabnews.com/node/2646308/middle-east">Arab News</a> &middot; <a href="https://www.cbsnews.com/live-updates/iran-war-trump-israel-strikes-ceasefire-lebanon-beirut/">CBS News</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="weeks">
+    <div class="node"></div>
+    <div class="date"><span class="day">Jun 9</span><span class="week">Day 102</span></div>
+    <div class="card">
+      <span class="badge">"2&ndash;3 days" (again)</span>
+      <div class="venue">Remarks to reporters after NBA Finals, New York</div>
+      <p class="quote">Deal could be reached in <q>two or three days</q>; Hormuz would reopen <q>immediately</q> after. Called it a <q>very, very good deal that will not in any way allow nuclear weapons.</q></p>
+      <p class="note">The next day the US struck Iran again ("in response to the downing of a U.S. Army Apache helicopter"). CNBC's review counted 30+ Trump claims that a deal was near.</p>
+      <div class="src">Sources: <a href="https://www.cnbc.com/2026/06/09/trump-iran-war-deal-days.html">CNBC</a> &middot; <a href="https://www.cnbc.com/amp/2026/06/10/cnbc-daily-open-trumps-iran-deal-is-days-away-yet-again.html">CNBC Daily Open</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Jun 11</span><span class="week">Day 104</span></div>
+    <div class="card">
+      <span class="badge">"Ended the war"</span>
+      <div class="venue">Truth Social &mdash; hours after threatening to hit Iran "VERY HARD"</div>
+      <p class="quote"><q>Based on the fact that discussions with the Islamic Republic of Iran have been brought to the highest level of Iranian leadership and approved, I have, as President of the United States of America, cancelled the scheduled strikes and bombings against Iran this evening.</q></p>
+      <p class="quote">Claimed he had <q>ended the war</q> and touted a <q>great settlement</q> to be signed <q>as soon as this weekend.</q></p>
+      <p class="note">Iran's Foreign Ministry called reports of a finalized agreement "merely speculation" — no final decision made.</p>
+      <div class="src">Sources: <a href="https://www.cnn.com/2026/06/11/world/live-news/iran-war-trump-israel-hnk">CNN</a> &middot; <a href="https://www.axios.com/2026/06/11/trump-cancel-iran-strikes-deal-strait">Axios</a> &middot; <a href="https://www.bloomberg.com/news/articles/2026-06-11/trump-cancels-planned-strikes-against-iran-in-latest-reversal">Bloomberg</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="threat">
+    <div class="node"></div>
+    <div class="date"><span class="day">Jun 12</span><span class="week">Day 105</span></div>
+    <div class="card">
+      <span class="badge">"Dishonorable people"</span>
+      <div class="venue">Truth Social &mdash; rejecting leaked deal terms</div>
+      <p class="quote"><q>What they said, including their weak and pathetic statement on having a deal, bears no relation to the truth.</q> Called Iranians <q>very dishonorable people to deal with&hellip;With them, there is no such thing as dealing in good faith.</q></p>
+      <p class="quote">Insisted leaked terms <q>have NOTHING to do with the terms that were agreed to, in writing.</q></p>
+      <div class="src">Sources: <a href="https://www.cnbc.com/2026/06/12/iran-us-peace-memo-strait-hormuz-oil-sanctions.html">CNBC</a> &middot; <a href="https://www.aljazeera.com/news/2026/6/12/dishonorable-trump-says-leaked-iran-ceasefire-terms-fake">Al Jazeera</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="ended">
+    <div class="node"></div>
+    <div class="date"><span class="day">Jun 14</span><span class="week">Day 107</span></div>
+    <div class="card">
+      <span class="badge">"Deal complete"</span>
+      <div class="venue">Truth Social</div>
+      <p class="quote"><q>The Deal with the Islamic Republic of Iran is now complete.</q></p>
+      <p class="note">14-point framework: reopen Hormuz, lift blockade within 30 days, end fighting incl. Lebanon, Iran reaffirms NPT commitment; 60-day window for final negotiations. Pakistan PM Sharif announced the MOU was finalized.</p>
+      <div class="src">Sources: <a href="https://www.npr.org/2026/06/14/nx-s1-5858099/us-iran-trump-deal-end-war-hormuz">NPR</a> &middot; <a href="https://www.nbcnews.com/news/us-news/deal-reached-united-states-iran-war-rcna350039">NBC News</a> &middot; <a href="https://thehill.com/homenews/administration/5923788-trump-announces-iran-deal/">The Hill</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="ended">
+    <div class="node"></div>
+    <div class="date"><span class="day">Jun 17</span><span class="week">Day 110</span></div>
+    <div class="card">
+      <span class="badge">MOU signed</span>
+      <div class="venue">Palace of Versailles &mdash; dinner with President Macron, post-G7</div>
+      <p class="quote">Signed the Islamabad Memorandum (Pezeshkian signed in Tehran). Hormuz reopened; blockade lifted; 60-day ceasefire extension for final-deal talks.</p>
+      <p class="quote">Same day, to reporters: the MOU is not final, and <q>if they don't behave, we'll go right back to dropping bombs right smack in the middle of their head.</q></p>
+      <div class="src">Sources: <a href="https://en.wikipedia.org/wiki/Islamabad_Memorandum">Wikipedia — Islamabad Memorandum</a> &middot; <a href="https://www.npr.org/2026/06/18/nx-s1-5863027/us-iran-trump-memorandum-of-understanding-full-text">NPR (full text)</a> &middot; <a href="https://www.timesofisrael.com/trump-mou-with-iran-not-final-well-go-back-to-dropping-bombs-if-talks-fail/">Times of Israel</a> &middot; <a href="https://www.cbsnews.com/live-updates/iran-war-us-trump-peace-deal-israel/">CBS News</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="threat">
+    <div class="node"></div>
+    <div class="date"><span class="day">Jun 21</span><span class="week">Day 114</span></div>
+    <div class="card">
+      <span class="badge">"Only harder!!!"</span>
+      <div class="venue">Truth Social &mdash; while VP Vance negotiated in Switzerland</div>
+      <p class="quote"><q>Iran must immediately stop their highly paid PROXIES in Lebanon from causing trouble. If they don't, we'll hit Iran very hard again, just like we did last week, only harder!!!</q></p>
+      <p class="note">Despite the threat, the Switzerland round ended with a "road map" to a final deal within 60 days and a Hormuz incident-avoidance channel.</p>
+      <div class="src">Sources: <a href="https://www.cnn.com/2026/06/21/world/live-news/iran-war-trump-israel-lebanon">CNN</a> &middot; <a href="https://www.npr.org/2026/06/21/g-s1-129222/us-iran-deal-lebanon-israel-strait-hormuz-jd-vance">NPR</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Jun 23</span><span class="week">Day 116</span></div>
+    <div class="card">
+      <span class="badge">"No rush"</span>
+      <div class="venue">Remarks to reporters &mdash; on IAEA inspectors entering Iran</div>
+      <p class="quote"><q>There's no rush. They'll be on the ground at the appropriate time.</q></p>
+      <div class="src">Source: <a href="https://www.pbs.org/newshour/politics/watch-trump-says-nuclear-inspectors-will-be-able-to-enter-iran-at-appropriate-time">PBS News</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Jun 29</span><span class="week">Day 122</span></div>
+    <div class="card">
+      <span class="badge">Doha meeting</span>
+      <div class="venue">Truth Social &mdash; after weekend US&ndash;Iran retaliatory strikes</div>
+      <p class="quote"><q>IRAN HAS REQUESTED A MEETING. IT WILL TAKE PLACE TOMORROW IN DOHA!</q></p>
+      <p class="note">Iran said the same day that no negotiations were scheduled "in the coming days." Indirect technical talks did occur in Doha that week.</p>
+      <div class="src">Sources: <a href="https://www.aljazeera.com/news/2026/6/29/trump-announces-meeting-with-iran-in-qatar-despite-military-skirmishes">Al Jazeera</a> &middot; <a href="https://www.pbs.org/newshour/world/trump-says-iran-has-requested-a-meeting-with-u-s-but-iranian-officials-say-nothing-has-been-scheduled">PBS</a> &middot; <a href="https://www.cnbc.com/2026/06/29/trump-us-iran-talks-qatar-hormuz.html">CNBC</a></div>
+    </div>
+  </div>
+
+  <div class="month-divider" id="m-july">July 2026 &middot; Week 18</div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Jul 1</span><span class="week">Day 124</span></div>
+    <div class="card">
+      <span class="badge">"Very good" talks</span>
+      <div class="venue">Remarks on Doha technical talks</div>
+      <p class="quote">Described the indirect Doha talks as <q>very good</q>; both sides agreed to open a communication channel to ensure MOU terms are met. Touted progress toward <q>denuclearization.</q></p>
+      <p class="note">VP Vance the same day: "It's still pretty early, but talks are going well."</p>
+      <div class="src">Sources: <a href="https://www.timesofisrael.com/us-iran-wrap-up-indirect-doha-talks-as-trump-touts-progress-towards-denuclearization/">Times of Israel</a> &middot; <a href="https://www.cnn.com/2026/07/01/world/live-news/iran-war-trump">CNN</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="deal">
+    <div class="node"></div>
+    <div class="date"><span class="day">Jul 2</span><span class="week">Day 125</span></div>
+    <div class="card">
+      <span class="badge">"De-nuking, not war"</span>
+      <div class="venue">CNBC Oval Office interview (Joe Kernen)</div>
+      <p class="quote"><q>So we're in the war, and it's really the denuclearization of Iran. This is not a war per se. This is the de-nuking of Iran.</q></p>
+      <p class="quote"><q>I think they've agreed to just about everything we need.</q></p>
+      <p class="note">Same day, Iran said IAEA inspectors would not be permitted at Fordow, Natanz and Isfahan "under any circumstances."</p>
+      <div class="src">Sources: <a href="https://www.cnbc.com/2026/07/02/cnbc-transcript-president-donald-trump-speaks-with-cnbcs-joe-kernen-today-.html">CNBC transcript</a> &middot; <a href="https://www.cnbc.com/video/2026/07/02/trump-this-is-not-a-war-per-se-its-the-de-nuking-of-iran.html">CNBC video</a></div>
+    </div>
+  </div>
+
+  <div class="entry" data-cat="ceasefire">
+    <div class="node"></div>
+    <div class="date"><span class="day">Jul 4</span><span class="week">Day 127</span></div>
+    <div class="card">
+      <span class="badge">Where things stand</span>
+      <div class="venue">Status as of today</div>
+      <p class="quote">Formal talks paused as Iran begins multi-day funeral ceremonies for Khamenei (Jul 4&ndash;9, across Iran and Iraq). The 60-day MOU clock keeps running &mdash; the fate of Iran's nuclear program, IAEA inspections, and remaining sanctions are all unresolved.</p>
+      <div class="src">Sources: <a href="https://www.cbsnews.com/live-updates/us-iran-war-trump-negotiations-pause-ayatollah-funeral/">CBS News</a> &middot; <a href="https://en.wikipedia.org/wiki/2026_Iran_war">Wikipedia</a></div>
+    </div>
+  </div>
+
 </section>
 
 <section class="stats">
-  <div class="stat"><div class="n">63</div><div class="l">Verified statements</div></div>
-  <div class="stat"><div class="n">15+</div><div class="l">Different "weeks left" goalposts</div></div>
-  <div class="stat"><div class="n">83</div><div class="l">Days since war began</div></div>
-  <div class="stat"><div class="n">0</div><div class="l">Final deals signed</div></div>
+  <div class="stat"><div class="n">78</div><div class="l">Verified statements</div></div>
+  <div class="stat"><div class="n">30+</div><div class="l">"Deal is near" claims (CNBC count)</div></div>
+  <div class="stat"><div class="n">127</div><div class="l">Days since war began</div></div>
+  <div class="stat"><div class="n">1&nbsp;/&nbsp;0</div><div class="l">MOUs signed / final deals signed</div></div>
 </section>
 
 <footer>
-  Compiled May 21, 2026. Direct quotes are taken from the cited outlets; some Truth Social posts are paraphrased through news coverage because the platform was not directly accessible during compilation.
+  Compiled May 6, 2026; updated May 21 and July 4, 2026. Direct quotes are taken from the cited outlets; some Truth Social posts are paraphrased through news coverage because the platform was not directly accessible during compilation.
   Cross-referenced across <a href="https://www.pbs.org/newshour/politics/a-timeline-of-trumps-shifting-statements-about-how-long-the-iran-war-will-last">PBS</a>,
   <a href="https://www.politifact.com/article/2026/mar/30/Trump-Hegseth-Iran-war-timeline/">PolitiFact</a>, and
   <a href="https://www.washingtonpost.com/world/2026/05/05/trump-changing-strategy-iran-war/">Washington Post</a> timelines, then expanded with primary outlet coverage from CNN, NPR, Axios, Bloomberg, CBS, Fox, Time, Newsmax, Al Jazeera, CNBC and Wikipedia.
@@ -1059,6 +1312,17 @@
       el.classList.toggle('dim', active);
     });
   });
+
+  // Reveal entries as they scroll into view.
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('seen'); io.unobserve(en.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.entry').forEach(el => io.observe(el));
+
+  // Smooth scrolling for the month nav.
+  document.documentElement.style.scrollBehavior = 'smooth';
 </script>
 
 </body>
