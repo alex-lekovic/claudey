@@ -22,18 +22,36 @@
  a { color:#6fb3ff; }
 </style></head><body>
 <h1>Australian coastal olive grove hunt — contact sheet (26 candidates)</h1>
-<div class="note"><b>How to read this:</b> screenshots render <i>live in your browser</i> via the
-WordPress mShots service (this build environment had no internet egress, so tiles are fetched when
-you open the page). First load may show grey placeholders — <b>wait ~30–60s and refresh</b>; mShots
-renders queued pages on demand. Gold-bordered tiles are the strongest "big scenic ocean hero" candidates.
-Each tile links to the live site and its Wayback Machine 2023/2024 calendars for redesign checks.</div>
+<div class="note"><b>How to read this:</b> screenshots are NOT embedded — they render <i>live in your
+browser</i> via public screenshot services (this build environment had no internet egress, so nothing
+could be downloaded at build time). <b>This page must be opened in a normal browser tab</b> — inside the
+claude.ai file preview all external images are blocked and every tile will be blank.
+On first load the mShots service returns grey "queued" placeholders while it renders each site —
+wait ~60s, then hit <button onclick="reloadTiles()">↻ reload tiles</button>. Images that fail entirely
+fall back to a second service (thum.io) automatically. Gold-bordered tiles are the strongest
+"big scenic ocean hero" candidates. Each tile links to the live site and its Wayback Machine
+2023/2024 calendars for redesign checks.</div>
+<script>
+function reloadTiles() {
+  document.querySelectorAll('img[data-primary]').forEach(img => {
+    img.dataset.tried = '';
+    img.src = img.dataset.primary + '&r=' + Date.now();
+  });
+}
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (img.tagName !== 'IMG' || !img.dataset.fallback) return;
+  if (!img.dataset.tried) { img.dataset.tried = '1'; img.src = img.dataset.fallback; }
+  else { img.style.opacity = .25; img.title = 'both screenshot services failed for this URL'; }
+}, true);
+</script>
 <div class="grid">
   <div class="tile top">
     <h2>Summergrove Estate <span class="score">14/30</span></h2>
     <p class="meta">Carool, Tweed hinterland, NSW — 73-acre estate ~10-15 km behind the Tweed/Coolangatta coast; &#x27;vineyards and olive groves against a backdrop of spectacular ocean views&#x27;</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://www.summergrove.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.summergrove.com.au%2F?w=1024" alt="current homepage of Summergrove Estate"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.summergrove.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.summergrove.com.au%2F?w=1024" alt="2023-24 archived homepage of Summergrove Estate"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://www.summergrove.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.summergrove.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.summergrove.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://www.summergrove.com.au/" alt="current homepage of Summergrove Estate"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.summergrove.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.summergrove.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.summergrove.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://www.summergrove.com.au/" alt="2023-24 archived homepage of Summergrove Estate"></a></figure>
     </div>
     <p class="hero">Heavily photographed wedding-estate site — big scenic ocean-view imagery near-certain; glass chapel &#x27;frames the coastline&#x27;.</p>
     <p class="awards">🏅 Multi-award-winning as a WEDDING VENUE only — no oil awards</p>
@@ -43,8 +61,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Lauriston Grove <span class="score">28/30</span></h2>
     <p class="meta">South Arm (Hope Beach), TAS — Grove ON the Hope Beach coastal isthmus; 0.5 km of ocean frontage facing Storm Bay &amp; Mortimer Bay; private beach access</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://www.lauristongrove.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.lauristongrove.com%2F?w=1024" alt="current homepage of Lauriston Grove"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.lauristongrove.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.lauristongrove.com%2F?w=1024" alt="2023-24 archived homepage of Lauriston Grove"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://www.lauristongrove.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.lauristongrove.com%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.lauristongrove.com%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://www.lauristongrove.com/" alt="current homepage of Lauriston Grove"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.lauristongrove.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.lauristongrove.com%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.lauristongrove.com%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://www.lauristongrove.com/" alt="2023-24 archived homepage of Lauriston Grove"></a></figure>
     </div>
     <p class="hero">Squarespace site marketed as venue/agritourism (&#x27;surrounded by open ocean&#x27;); press: &#x27;Olives kissed by the ocean mist&#x27;. Full-bleed coastal imagery highly likely — confirm visually.</p>
     <p class="awards">🏅 AIOA 2023 Gold (Manzanillo); AIOA 2024 Gold (Frantoio); RAST Hobart 2024 Gold + Champion Trophy + Champion Tasmanian</p>
@@ -54,8 +72,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Yirri Grove <span class="score">21/30</span></h2>
     <p class="meta">Myrup, Esperance, WA — Elevated grove a few km inland of Wylie Bay/Bandy Creek; overlooks the Recherche Archipelago &amp; Cape Le Grand coastline from grove and restaurant</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://yirrigrove.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fyirrigrove.com%2F?w=1024" alt="current homepage of Yirri Grove"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://yirrigrove.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fyirrigrove.com%2F?w=1024" alt="2023-24 archived homepage of Yirri Grove"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://yirrigrove.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fyirrigrove.com%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fyirrigrove.com%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://yirrigrove.com/" alt="current homepage of Yirri Grove"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://yirrigrove.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fyirrigrove.com%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fyirrigrove.com%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://yirrigrove.com/" alt="2023-24 archived homepage of Yirri Grove"></a></figure>
     </div>
     <p class="hero">Active site with large landscape photography; Farm Weekly: diners &#x27;take in the views of the olive grove and nearby coastline&#x27;. Esperance turquoise-coast backdrop = insanely picturesque.</p>
     <p class="awards">🏅 Gold/Silver/Bronze at WA Royal Olive Show across last 9 years (incl. 2023/24 era); Australian EVOO certified</p>
@@ -65,8 +83,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Portsea Estate <span class="score">19/30</span></h2>
     <p class="meta">Portsea, VIC — 40-acre property fronting Portsea back beach / Bass Strait, bordering Point Nepean NP; 1,500 olive trees</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://portseaestate.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fportseaestate.com%2F?w=1024" alt="current homepage of Portsea Estate"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://portseaestate.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fportseaestate.com%2F?w=1024" alt="2023-24 archived homepage of Portsea Estate"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://portseaestate.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fportseaestate.com%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fportseaestate.com%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://portseaestate.com/" alt="current homepage of Portsea Estate"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://portseaestate.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fportseaestate.com%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fportseaestate.com%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://portseaestate.com/" alt="2023-24 archived homepage of Portsea Estate"></a></figure>
     </div>
     <p class="hero">Site copy: &#x27;overlooking Bass Strait at the very tip of Victoria&#x27;s Mornington Peninsula&#x27;; cellar door &#x27;stunning views of Point Nepean and the ocean&#x27;. Wine-led imagery.</p>
     <p class="awards">🏅 Wine awards only (Halliday 96-97pt); estate EVOO sold but no olive-competition medals found</p>
@@ -76,8 +94,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Sweet Olive (Sweet Olive Stays / OOLUX) <span class="score">18/30</span></h2>
     <p class="meta">Myponga Beach, SA — Grove literally on the cliff edge above Myponga Beach, Fleurieu Peninsula — &#x27;perched high on the cliffs overlooking the ocean&#x27;</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://sweetolivestays.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fsweetolivestays.com.au%2F?w=1024" alt="current homepage of Sweet Olive (Sweet Olive Stays / OOLUX)"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://sweetolivestays.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fsweetolivestays.com.au%2F?w=1024" alt="2023-24 archived homepage of Sweet Olive (Sweet Olive Stays / OOLUX)"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://sweetolivestays.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fsweetolivestays.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fsweetolivestays.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://sweetolivestays.com.au/" alt="current homepage of Sweet Olive (Sweet Olive Stays / OOLUX)"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://sweetolivestays.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fsweetolivestays.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fsweetolivestays.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://sweetolivestays.com.au/" alt="2023-24 archived homepage of Sweet Olive (Sweet Olive Stays / OOLUX)"></a></figure>
     </div>
     <p class="hero">Airbnb listing titled &#x27;Sweet Olive – Cliffside | Expansive Ocean Views&#x27;; Instagram built on cliff/ocean photography. The single best scenery match in SA.</p>
     <p class="awards">🏅 None found — olives go into OOLUX skincare, not competition oils</p>
@@ -87,8 +105,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>The House on the Hill Olive Grove <span class="score">24/30</span></h2>
     <p class="meta">San Remo (50 Clifford Rd), VIC — Hilltop 12 ha / 1,000-tree grove ~1 km from Bass Coast; panoramic water views over Westernport Bay &amp; Phillip Island from every window</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://www.thehouseonthehill.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.thehouseonthehill.com.au%2F?w=1024" alt="current homepage of The House on the Hill Olive Grove"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.thehouseonthehill.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.thehouseonthehill.com.au%2F?w=1024" alt="2023-24 archived homepage of The House on the Hill Olive Grove"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://www.thehouseonthehill.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.thehouseonthehill.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.thehouseonthehill.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://www.thehouseonthehill.com.au/" alt="current homepage of The House on the Hill Olive Grove"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.thehouseonthehill.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.thehouseonthehill.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.thehouseonthehill.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://www.thehouseonthehill.com.au/" alt="2023-24 archived homepage of The House on the Hill Olive Grove"></a></figure>
     </div>
     <p class="hero">Villa/grove site sells itself on the panorama; Airbnb/Riparide photos show grove-over-water vistas. Bay rather than open ocean, but reads &#x27;ocean behind estate&#x27; from the hill.</p>
     <p class="awards">🏅 AIOA 2024 Champion Greek Varietal (K1 Koroneiki); AIOA 2022 Champion Class 5C; &#x27;medals every year&#x27;</p>
@@ -98,8 +116,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Flinders Island Olives <span class="score">21/30</span></h2>
     <p class="meta">Killiecrankie, Flinders Island, TAS — Grove tucked behind the Killiecrankie beach dunes, Bass Strait — a few hundred metres from the water</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://www.flindersislandoliveoil.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.flindersislandoliveoil.com%2F?w=1024" alt="current homepage of Flinders Island Olives"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.flindersislandoliveoil.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.flindersislandoliveoil.com%2F?w=1024" alt="2023-24 archived homepage of Flinders Island Olives"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://www.flindersislandoliveoil.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.flindersislandoliveoil.com%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.flindersislandoliveoil.com%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://www.flindersislandoliveoil.com/" alt="current homepage of Flinders Island Olives"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.flindersislandoliveoil.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.flindersislandoliveoil.com%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.flindersislandoliveoil.com%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://www.flindersislandoliveoil.com/" alt="2023-24 archived homepage of Flinders Island Olives"></a></figure>
     </div>
     <p class="hero">Wix site with &#x27;our adventure&#x27; scenic narrative; remote-island coastal imagery likely.</p>
     <p class="awards">🏅 AIOA Gold 91.5 + Best Boutique EVOO + Champion Tasmanian (2020); further wins reported in 2023 press; NASAA organic</p>
@@ -109,8 +127,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Fig Tree Restaurant (olive grove) <span class="score">14/30</span></h2>
     <p class="meta">Ewingsdale, Byron Bay, NSW — Hilltop ~3-4 km from the coast; grove frames &#x27;sweeping hinterland-to-ocean views out to the Byron Bay Lighthouse&#x27;</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://figtreerestaurant.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Ffigtreerestaurant.com.au%2F?w=1024" alt="current homepage of Fig Tree Restaurant (olive grove)"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://figtreerestaurant.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Ffigtreerestaurant.com.au%2F?w=1024" alt="2023-24 archived homepage of Fig Tree Restaurant (olive grove)"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://figtreerestaurant.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Ffigtreerestaurant.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Ffigtreerestaurant.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://figtreerestaurant.com.au/" alt="current homepage of Fig Tree Restaurant (olive grove)"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://figtreerestaurant.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Ffigtreerestaurant.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Ffigtreerestaurant.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://figtreerestaurant.com.au/" alt="2023-24 archived homepage of Fig Tree Restaurant (olive grove)"></a></figure>
     </div>
     <p class="hero">Restaurant/venue site with scenic photography; 40-year-old grove feeds the kitchen.</p>
     <p class="awards">🏅 None (restaurant)</p>
@@ -120,8 +138,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Wulura Farms <span class="score">13/30</span></h2>
     <p class="meta">Yallingup Siding, WA — 650 ha estate &#x27;stretching towards Geographe Bay and the spectacular Indian Ocean coast&#x27;; elevated hinterland ~5-9 km from coast</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://wulura.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwulura.com.au%2F?w=1024" alt="current homepage of Wulura Farms"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://wulura.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwulura.com.au%2F?w=1024" alt="2023-24 archived homepage of Wulura Farms"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://wulura.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwulura.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwulura.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://wulura.com.au/" alt="current homepage of Wulura Farms"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://wulura.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwulura.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwulura.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://wulura.com.au/" alt="2023-24 archived homepage of Wulura Farms"></a></figure>
     </div>
     <p class="hero">Own-site copy is built around the sweeping estate-to-ocean setting — plausible full-bleed scenic hero.</p>
     <p class="awards">🏅 None found</p>
@@ -131,8 +149,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Lighthouse Olive Oil (Oakdene) <span class="score">17/30</span></h2>
     <p class="meta">Wallington/Drysdale, Bellarine, VIC — 165-acre, 6,000-tree grove overlooking Swan Bay to Queenscliff; ~4-6 km from open coast at Ocean Grove/Pt Lonsdale</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://www.lighthouseoliveoil.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.lighthouseoliveoil.com.au%2F?w=1024" alt="current homepage of Lighthouse Olive Oil (Oakdene)"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.lighthouseoliveoil.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.lighthouseoliveoil.com.au%2F?w=1024" alt="2023-24 archived homepage of Lighthouse Olive Oil (Oakdene)"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://www.lighthouseoliveoil.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.lighthouseoliveoil.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.lighthouseoliveoil.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://www.lighthouseoliveoil.com.au/" alt="current homepage of Lighthouse Olive Oil (Oakdene)"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.lighthouseoliveoil.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.lighthouseoliveoil.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.lighthouseoliveoil.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://www.lighthouseoliveoil.com.au/" alt="2023-24 archived homepage of Lighthouse Olive Oil (Oakdene)"></a></figure>
     </div>
     <p class="hero">Listings tout &#x27;sweeping views over Swan Bay to Queenscliff and the Mornington Peninsula&#x27;; named for the Pt Lonsdale lighthouse.</p>
     <p class="awards">🏅 &#x27;Multi-award winning&#x27; (years unspecified in coverage)</p>
@@ -142,8 +160,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Olio Bello <span class="score">17/30</span></h2>
     <p class="meta">Cowaramup (Gracetown hinterland), WA — ~7-8 km from Gracetown coast; &#x27;minutes from the pristine beaches&#x27; but no ocean views from grove</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://oliobello.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Foliobello.com%2F?w=1024" alt="current homepage of Olio Bello"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://oliobello.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Foliobello.com%2F?w=1024" alt="2023-24 archived homepage of Olio Bello"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://oliobello.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Foliobello.com%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Foliobello.com%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://oliobello.com/" alt="current homepage of Olio Bello"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://oliobello.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Foliobello.com%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Foliobello.com%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://oliobello.com/" alt="2023-24 archived homepage of Olio Bello"></a></figure>
     </div>
     <p class="hero">Big aerial imagery of its LAKE (glamping site) — a drone lake-hero could be misremembered as coastal, worth one glance.</p>
     <p class="awards">🏅 WA Olive Awards 2023: 3 Silver + 2 Bronze; 2024: Gold (Kurunba) + 3 Silver</p>
@@ -153,8 +171,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Freycinet Vineyard <span class="score">15/30</span></h2>
     <p class="meta">Apslawn, Great Oyster Bay, TAS — ~1-2 km from Great Oyster Bay shore opposite the Freycinet Peninsula</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://freycinetvineyard.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Ffreycinetvineyard.com.au%2F?w=1024" alt="current homepage of Freycinet Vineyard"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://freycinetvineyard.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Ffreycinetvineyard.com.au%2F?w=1024" alt="2023-24 archived homepage of Freycinet Vineyard"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://freycinetvineyard.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Ffreycinetvineyard.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Ffreycinetvineyard.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://freycinetvineyard.com.au/" alt="current homepage of Freycinet Vineyard"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://freycinetvineyard.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Ffreycinetvineyard.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Ffreycinetvineyard.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://freycinetvineyard.com.au/" alt="2023-24 archived homepage of Freycinet Vineyard"></a></figure>
     </div>
     <p class="hero">&#x27;Picturesque and romantic&#x27; vineyard-by-the-sea; wine-led site, olive oil a sideline.</p>
     <p class="awards">🏅 Estate EVOO releases 2023 &amp; 2024 (used at Saffire); no competition medals found</p>
@@ -164,8 +182,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Seaview Grove <span class="score">13/30</span></h2>
     <p class="meta">Goolwa area, Fleurieu, SA — Rolling hills overlooking the seaside town of Goolwa; exact grove address unpublished — likely &lt;10 km from Middleton/Goolwa coast</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://www.seaviewgrove.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.seaviewgrove.com.au%2F?w=1024" alt="current homepage of Seaview Grove"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.seaviewgrove.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.seaviewgrove.com.au%2F?w=1024" alt="2023-24 archived homepage of Seaview Grove"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://www.seaviewgrove.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.seaviewgrove.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.seaviewgrove.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://www.seaviewgrove.com.au/" alt="current homepage of Seaview Grove"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.seaviewgrove.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.seaviewgrove.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.seaviewgrove.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://www.seaviewgrove.com.au/" alt="2023-24 archived homepage of Seaview Grove"></a></figure>
     </div>
     <p class="hero">Name promises the view; website imagery unverified — worth a visual check.</p>
     <p class="awards">🏅 None found 2022-25</p>
@@ -175,8 +193,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Petra Olive Oil Estate <span class="score">13/30</span></h2>
     <p class="meta">Yallingup (Sheoak Dr), WA — Between Dunsborough and Yallingup, ~5-7 km from Smiths/Yallingup beaches; &#x27;backdrop of Yallingup ocean views&#x27; per MRBTA</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://www.petraoliveoil.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.petraoliveoil.com.au%2F?w=1024" alt="current homepage of Petra Olive Oil Estate"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.petraoliveoil.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.petraoliveoil.com.au%2F?w=1024" alt="2023-24 archived homepage of Petra Olive Oil Estate"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://www.petraoliveoil.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.petraoliveoil.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.petraoliveoil.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://www.petraoliveoil.com.au/" alt="current homepage of Petra Olive Oil Estate"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.petraoliveoil.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.petraoliveoil.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.petraoliveoil.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://www.petraoliveoil.com.au/" alt="2023-24 archived homepage of Petra Olive Oil Estate"></a></figure>
     </div>
     <p class="hero">Estate views described as gardens/dams/groves rather than ocean; hero unverified.</p>
     <p class="awards">🏅 Self-described &#x27;award-winning high polyphenol&#x27; EVOO; no dated medals found</p>
@@ -186,8 +204,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Ginahgulla Olive Estate <span class="score">12/30</span></h2>
     <p class="meta">Prevelly / Margaret River, WA — ~4-5 km from Surfer&#x27;s Point/Prevelly coast — &#x27;five minutes to beach&#x27;</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://www.ginahgullaoil.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.ginahgullaoil.com%2F?w=1024" alt="current homepage of Ginahgulla Olive Estate"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.ginahgullaoil.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.ginahgullaoil.com%2F?w=1024" alt="2023-24 archived homepage of Ginahgulla Olive Estate"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://www.ginahgullaoil.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.ginahgullaoil.com%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.ginahgullaoil.com%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://www.ginahgullaoil.com/" alt="current homepage of Ginahgulla Olive Estate"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.ginahgullaoil.com/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.ginahgullaoil.com%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.ginahgullaoil.com%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://www.ginahgullaoil.com/" alt="2023-24 archived homepage of Ginahgulla Olive Estate"></a></figure>
     </div>
     <p class="hero">Luxury-stay photography (launched ~2024) emphasises grove views, not ocean.</p>
     <p class="awards">🏅 Boutique EVOO; no medals found</p>
@@ -197,8 +215,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Bawley Vale Estate <span class="score">12/30</span></h2>
     <p class="meta">Bawley Point, NSW — ~3 km from Bawley Point beaches; bushland setting, ocean views unconfirmed</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://bawleyvale.estate/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fbawleyvale.estate%2F?w=1024" alt="current homepage of Bawley Vale Estate"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://bawleyvale.estate/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fbawleyvale.estate%2F?w=1024" alt="2023-24 archived homepage of Bawley Vale Estate"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://bawleyvale.estate/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fbawleyvale.estate%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fbawleyvale.estate%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://bawleyvale.estate/" alt="current homepage of Bawley Vale Estate"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://bawleyvale.estate/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fbawleyvale.estate%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fbawleyvale.estate%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://bawleyvale.estate/" alt="2023-24 archived homepage of Bawley Vale Estate"></a></figure>
     </div>
     <p class="hero">Venue-style site likely scenic; 100 olive trees + vines.</p>
     <p class="awards">🏅 None found (winery/wedding venue)</p>
@@ -208,8 +226,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Diana Olive Oil <span class="score">15/30</span></h2>
     <p class="meta">Willunga (Malpas Rd), SA — Foot of the Willunga Scarp ~4-5 km from Aldinga Beach; gulf glimpses plausible</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://www.dianaoliveoil.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.dianaoliveoil.com.au%2F?w=1024" alt="current homepage of Diana Olive Oil"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.dianaoliveoil.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.dianaoliveoil.com.au%2F?w=1024" alt="2023-24 archived homepage of Diana Olive Oil"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://www.dianaoliveoil.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.dianaoliveoil.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.dianaoliveoil.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://www.dianaoliveoil.com.au/" alt="current homepage of Diana Olive Oil"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.dianaoliveoil.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.dianaoliveoil.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.dianaoliveoil.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://www.dianaoliveoil.com.au/" alt="2023-24 archived homepage of Diana Olive Oil"></a></figure>
     </div>
     <p class="hero">&#x27;Picturesque Fleurieu&#x27; copy; no aerial/ocean hero evidence.</p>
     <p class="awards">🏅 AIOA 2022 Best EVOO of Show Commercial (Novello); &#x27;multi award winning national/state producer&#x27;</p>
@@ -219,8 +237,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Eagle Bay Olives <span class="score">14/30</span></h2>
     <p class="meta">Eagle Bay / Cape Naturaliste, WA — &#x27;A short walk from the Indian Ocean&#x27; at the tip of Cape Naturaliste — ~1-2 km, closest grove to water in the Margaret River region</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://eaglebayolives.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Feaglebayolives.com.au%2F?w=1024" alt="current homepage of Eagle Bay Olives"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://eaglebayolives.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Feaglebayolives.com.au%2F?w=1024" alt="2023-24 archived homepage of Eagle Bay Olives"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://eaglebayolives.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Feaglebayolives.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Feaglebayolives.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://eaglebayolives.com.au/" alt="current homepage of Eagle Bay Olives"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://eaglebayolives.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Feaglebayolives.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Feaglebayolives.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://eaglebayolives.com.au/" alt="2023-24 archived homepage of Eagle Bay Olives"></a></figure>
     </div>
     <p class="hero">&#x27;Charming rustic farm shop in a picturesque olive grove&#x27; — modest web presence, hero style unverified.</p>
     <p class="awards">🏅 AOA certification only; no 2022-25 medals found</p>
@@ -230,8 +248,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Cape Jaffa Wines (estate olives) <span class="score">12/30</span></h2>
     <p class="meta">Mount Benson / Wangolina, SA — Biodynamic estate ~2-6 km from the Limestone Coast between Kingston SE and Robe</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://www.capejaffawines.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.capejaffawines.com.au%2F?w=1024" alt="current homepage of Cape Jaffa Wines (estate olives)"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.capejaffawines.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.capejaffawines.com.au%2F?w=1024" alt="2023-24 archived homepage of Cape Jaffa Wines (estate olives)"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://www.capejaffawines.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.capejaffawines.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.capejaffawines.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://www.capejaffawines.com.au/" alt="current homepage of Cape Jaffa Wines (estate olives)"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.capejaffawines.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.capejaffawines.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.capejaffawines.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://www.capejaffawines.com.au/" alt="2023-24 archived homepage of Cape Jaffa Wines (estate olives)"></a></figure>
     </div>
     <p class="hero">Coastal-region imagery but wine-led; not olive-grove-hero style.</p>
     <p class="awards">🏅 Biodynamic wine awards; no olive-specific medals found</p>
@@ -241,8 +259,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Valley of the Giants Olives &amp; Wines <span class="score">10/30</span></h2>
     <p class="meta">Tingledale (Denmark–Walpole), WA — Cellar door views &#x27;as far as William Bay, Irwin Inlet and Peaceful Bay&#x27;; grove ~6-10 km inland in forest-valley country</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://www.valleyofthegiantsolivesandwines.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.valleyofthegiantsolivesandwines.com.au%2F?w=1024" alt="current homepage of Valley of the Giants Olives &amp; Wines"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.valleyofthegiantsolivesandwines.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.valleyofthegiantsolivesandwines.com.au%2F?w=1024" alt="2023-24 archived homepage of Valley of the Giants Olives &amp; Wines"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://www.valleyofthegiantsolivesandwines.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.valleyofthegiantsolivesandwines.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.valleyofthegiantsolivesandwines.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://www.valleyofthegiantsolivesandwines.com.au/" alt="current homepage of Valley of the Giants Olives &amp; Wines"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.valleyofthegiantsolivesandwines.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.valleyofthegiantsolivesandwines.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.valleyofthegiantsolivesandwines.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://www.valleyofthegiantsolivesandwines.com.au/" alt="2023-24 archived homepage of Valley of the Giants Olives &amp; Wines"></a></figure>
     </div>
     <p class="hero">Long-range ocean/inlet views claimed, but karri-forest setting dominates.</p>
     <p class="awards">🏅 NASAA organic; no 2022-25 medals found</p>
@@ -252,8 +270,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Cradle Coast Olives <span class="score">17/30</span></h2>
     <p class="meta">Abbotsham (nr Ulverstone), TAS — ~7-8 km from Bass Strait; &#x27;between Cradle Mountain and the Coast&#x27; — no ocean view claimed</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://cradlecoastolives.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fcradlecoastolives.com.au%2F?w=1024" alt="current homepage of Cradle Coast Olives"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://cradlecoastolives.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fcradlecoastolives.com.au%2F?w=1024" alt="2023-24 archived homepage of Cradle Coast Olives"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://cradlecoastolives.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fcradlecoastolives.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fcradlecoastolives.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://cradlecoastolives.com.au/" alt="current homepage of Cradle Coast Olives"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://cradlecoastolives.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fcradlecoastolives.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fcradlecoastolives.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://cradlecoastolives.com.au/" alt="2023-24 archived homepage of Cradle Coast Olives"></a></figure>
     </div>
     <p class="hero">Gardens/water-feature imagery, not ocean.</p>
     <p class="awards">🏅 AIOA 2023 Best Tasmanian EVOO + Champion Mild; 4x Best Australian Olive Oil; 2025 AIOA Phenolic Champion</p>
@@ -263,8 +281,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Arkwright Estate <span class="score">15/30</span></h2>
     <p class="meta">Aldinga, SA — ~2.5-3 km from Aldinga Beach on the flat plain — close but ocean view unlikely</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://arkwrightestate.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Farkwrightestate.com.au%2F?w=1024" alt="current homepage of Arkwright Estate"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://arkwrightestate.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Farkwrightestate.com.au%2F?w=1024" alt="2023-24 archived homepage of Arkwright Estate"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://arkwrightestate.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Farkwrightestate.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Farkwrightestate.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://arkwrightestate.com.au/" alt="current homepage of Arkwright Estate"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://arkwrightestate.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Farkwrightestate.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Farkwrightestate.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://arkwrightestate.com.au/" alt="2023-24 archived homepage of Arkwright Estate"></a></figure>
     </div>
     <p class="hero">No scenic-hero evidence found.</p>
     <p class="awards">🏅 AIOA 2021 Champion Kalamata + Gold; AIOA 2022 Best Table Olive of Show Commercial</p>
@@ -274,8 +292,8 @@ Each tile links to the live site and its Wayback Machine 2023/2024 calendars for
     <h2>Contadino Olive Farm <span class="score">10/30</span></h2>
     <p class="meta">Falls Creek (Jervis Bay hinterland), NSW — ~5-8 km from St Georges Basin/Jervis Bay shores; ocean visibility unconfirmed</p>
     <div class="shots">
-      <figure><figcaption>current</figcaption><a href="https://www.contadino.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.contadino.com.au%2F?w=1024" alt="current homepage of Contadino Olive Farm"></a></figure>
-      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.contadino.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.contadino.com.au%2F?w=1024" alt="2023-24 archived homepage of Contadino Olive Farm"></a></figure>
+      <figure><figcaption>current</figcaption><a href="https://www.contadino.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.contadino.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.contadino.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://www.contadino.com.au/" alt="current homepage of Contadino Olive Farm"></a></figure>
+      <figure><figcaption>wayback ~2023/24</figcaption><a href="https://web.archive.org/web/20240101000000/https://www.contadino.com.au/" target="_blank"><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.contadino.com.au%2F?w=1024" data-primary="https://s0.wp.com/mshots/v1/https%3A%2F%2Fweb.archive.org%2Fweb%2F20240101000000%2Fhttps%3A%2F%2Fwww.contadino.com.au%2F?w=1024" data-fallback="https://image.thum.io/get/width/1024/noanimate/https://web.archive.org/web/20240101000000/https://www.contadino.com.au/" alt="2023-24 archived homepage of Contadino Olive Farm"></a></figure>
     </div>
     <p class="hero">No scenic-imagery evidence found.</p>
     <p class="awards">🏅 Self-billed &#x27;one of Australia&#x27;s best&#x27;; no 2022-25 medals found</p>

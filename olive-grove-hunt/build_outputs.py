@@ -16,6 +16,10 @@ cands = json.loads((HERE / "candidates.json").read_text())
 def mshot(url, w=1024):
     return f"https://s0.wp.com/mshots/v1/{urllib.parse.quote(url, safe='')}?w={w}"
 
+def thum(url, w=1024):
+    # thum.io wants the raw URL appended un-encoded
+    return f"https://image.thum.io/get/width/{w}/noanimate/{url}"
+
 def wayback(url, ts="20240101000000"):
     return f"https://web.archive.org/web/{ts}/{url}"
 
@@ -36,10 +40,13 @@ for c in cands:
     heron = html.escape(c.get("hero_note", ""))
     total = score_total(c)
     if site:
-        cur = f'<a href="{html.escape(site)}" target="_blank"><img loading="lazy" src="{mshot(site)}" alt="current homepage of {name}"></a>'
+        cur = (f'<a href="{html.escape(site)}" target="_blank">'
+               f'<img loading="lazy" src="{mshot(site)}" data-primary="{mshot(site)}" '
+               f'data-fallback="{html.escape(thum(site))}" alt="current homepage of {name}"></a>')
         wb_url = wayback(site)
         arc = (f'<a href="{html.escape(wb_url)}" target="_blank">'
-               f'<img loading="lazy" src="{mshot(wb_url)}" alt="2023-24 archived homepage of {name}"></a>')
+               f'<img loading="lazy" src="{mshot(wb_url)}" data-primary="{mshot(wb_url)}" '
+               f'data-fallback="{html.escape(thum(wb_url))}" alt="2023-24 archived homepage of {name}"></a>')
         links = (f'<a href="{html.escape(site)}" target="_blank">site</a> · '
                  f'<a href="https://web.archive.org/web/2024*/{html.escape(site)}" target="_blank">wayback 2024</a> · '
                  f'<a href="https://web.archive.org/web/2023*/{html.escape(site)}" target="_blank">2023</a>')
@@ -84,11 +91,29 @@ page = f"""<!doctype html>
  a {{ color:#6fb3ff; }}
 </style></head><body>
 <h1>Australian coastal olive grove hunt — contact sheet ({len(cands)} candidates)</h1>
-<div class="note"><b>How to read this:</b> screenshots render <i>live in your browser</i> via the
-WordPress mShots service (this build environment had no internet egress, so tiles are fetched when
-you open the page). First load may show grey placeholders — <b>wait ~30–60s and refresh</b>; mShots
-renders queued pages on demand. Gold-bordered tiles are the strongest "big scenic ocean hero" candidates.
-Each tile links to the live site and its Wayback Machine 2023/2024 calendars for redesign checks.</div>
+<div class="note"><b>How to read this:</b> screenshots are NOT embedded — they render <i>live in your
+browser</i> via public screenshot services (this build environment had no internet egress, so nothing
+could be downloaded at build time). <b>This page must be opened in a normal browser tab</b> — inside the
+claude.ai file preview all external images are blocked and every tile will be blank.
+On first load the mShots service returns grey "queued" placeholders while it renders each site —
+wait ~60s, then hit <button onclick="reloadTiles()">↻ reload tiles</button>. Images that fail entirely
+fall back to a second service (thum.io) automatically. Gold-bordered tiles are the strongest
+"big scenic ocean hero" candidates. Each tile links to the live site and its Wayback Machine
+2023/2024 calendars for redesign checks.</div>
+<script>
+function reloadTiles() {{
+  document.querySelectorAll('img[data-primary]').forEach(img => {{
+    img.dataset.tried = '';
+    img.src = img.dataset.primary + '&r=' + Date.now();
+  }});
+}}
+document.addEventListener('error', e => {{
+  const img = e.target;
+  if (img.tagName !== 'IMG' || !img.dataset.fallback) return;
+  if (!img.dataset.tried) {{ img.dataset.tried = '1'; img.src = img.dataset.fallback; }}
+  else {{ img.style.opacity = .25; img.title = 'both screenshot services failed for this URL'; }}
+}}, true);
+</script>
 <div class="grid">{''.join(tiles)}
 </div></body></html>"""
 
